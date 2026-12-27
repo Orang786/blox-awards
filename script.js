@@ -1,7 +1,6 @@
 (() => {
-  // === НАСТРОЙКИ ===
-  const SUPABASE_URL = 'https://qucuhhrnlmdgpknyhqci.supabase.co';  // пусто = демо-режим
-  const SUPABASE_KEY = 'sb_publishable_VyjNh6QnsACtRRzZjY74xg_J3E7NGCk';  // только anon / publishable ключ!
+  const SUPABASE_URL = 'https://qucuhhrnlmdgpknyhqci.supabase.co';
+  const SUPABASE_KEY = 'sb_publishable_VyjNh6QnsACtRRzZjY74xg_J3E7NGCk';
   const APPLY_END  = new Date('2030-01-01T00:00:00+03:00');
   const VOTE_START = new Date('2020-01-01T00:00:00+03:00');
   const VOTE_END   = new Date('2030-01-01T00:00:00+03:00');
@@ -29,7 +28,6 @@
     save('blox-device', device);
   }
 
-  // === ДАННЫЕ ===
   async function api(path, body) {
     const res = await fetch(`${SUPABASE_URL}/rest/v1/${path}`, {
       method: body ? 'POST' : 'GET',
@@ -53,7 +51,6 @@
     }
   }
 
-  // === ОТРИСОВКА ===
   function renderNoms() {
     $('#nomGrid').innerHTML = noms.map(([t, d], i) => `
       <article class="card">
@@ -113,7 +110,6 @@
       ? `${Math.floor(s / 86400)}д ${pad(Math.floor(s / 3600) % 24)}:${pad(Math.floor(s / 60) % 60)}:${pad(s % 60)}` : '🏆';
   }
 
-  // === ОКНА ===
   function openModal(title, html) {
     $('#modalBody').innerHTML = `<div class="modal-header"><h2 id="modalTitle">${title}</h2></div>${html}`;
     $('#modal').hidden = false;
@@ -185,8 +181,7 @@
     }
   }
 
-  // === СОБЫТИЯ ===
-  const CONTACT = '@venux14567 - Discord'; // впишите свой контакт
+  const CONTACT = '@venux14567 - Discord';
   const section = (title, text) => `<h3>${title}</h3><p>${text}</p>`;
   const info = {
     rules: ['Правила', [
