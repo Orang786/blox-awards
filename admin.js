@@ -6,16 +6,13 @@
   const noms = ['Best Build', 'Best Script', 'Most Original', 'Best Experience'];
   const SESSION_KEY = 'blox-admin-session';
 
-  // ==== STATE ====
   let token = '', refreshToken = '', expiresAt = 0, refreshTimer = null;
   let projects = [], counts = [];
   const state = { search: '', status: 'all', nom: -1, sort: 'pending' };
 
-  // realtime
   let ws = null, wsHeartbeat = null, wsReconnectTimer = null, wsRef = 0;
   let reloadTimer = null;
 
-  // ============ SESSION ============
   function saveSession(data) {
     token = data.access_token;
     refreshToken = data.refresh_token;
@@ -48,7 +45,6 @@
       const data = await res.json();
       saveSession(data);
       scheduleRefresh();
-      // переподключаем realtime с новым токеном
       if (ws && ws.readyState === WebSocket.OPEN) { closeRealtime(); connectRealtime(); }
       return true;
     } catch { return false; }
@@ -57,7 +53,6 @@
     const saved = JSON.parse(localStorage.getItem(SESSION_KEY) || 'null');
     if (!saved) return false;
     if (await refreshSession()) return true;
-    // fallback: токен ещё жив
     if (saved.expires_at > Date.now() + 60000) {
       token = saved.access_token;
       refreshToken = saved.refresh_token;
@@ -69,7 +64,6 @@
     return false;
   }
 
-  // ============ API ============
   async function api(path, method = 'GET', body, _retried = false) {
     const isAuthToken = path.startsWith('/auth/v1/token');
     const res = await fetch(URL_ + path, {
@@ -92,7 +86,6 @@
   const rpc = (name, args = {}) => api('/rest/v1/rpc/' + name, 'POST', args);
   const votesOf = id => counts.find(c => String(c.project_id) === String(id))?.total || 0;
 
-  // ============ REALTIME ============
   function setRealtimeStatus(ok) {
     const el = $('#rtStatus'); if (!el) return;
     el.textContent = ok ? '● Realtime активен' : '○ Realtime offline';
@@ -189,7 +182,6 @@
     } catch {}
   }
 
-  // ============ RENDER ============
   function renderStats() {
     const total = projects.length;
     const approved = projects.filter(p => p.approved).length;
@@ -261,7 +253,6 @@
       </article>`).join('');
   }
 
-  // ============ LOAD ============
   async function load() {
     const role = await rpc('my_role');
     if (!role) throw new Error('У этого аккаунта нет доступа');
@@ -301,7 +292,6 @@
     catch (e) { $('#error').textContent = e.message; $('#error').hidden = false; }
   }
 
-  // ============ EVENTS ============
   document.addEventListener('submit', e => {
     e.preventDefault();
     const form = e.target;
@@ -343,9 +333,8 @@
     if (e.target.id === 'sortBy')       { state.sort = e.target.value; renderProjects(); }
   });
 
-  // ============ INIT ============
   (async function init() {
-    if (!localStorage.getItem(SESSION_KEY)) return; // покажем форму логина
+    if (!localStorage.getItem(SESSION_KEY)) return;
     $('#login').hidden = true;
     $('#loading').hidden = false;
     try {
