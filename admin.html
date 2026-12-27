@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Админ-панель B.L.O.X.</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="layout.css">
+</head>
+<body>
+<main class="section wrap">
+  <h1 class="h2">Админ <em>панель</em></h1>
+  <p class="vote-error" id="error" hidden></p>
+
+  <form class="vote-form" id="login" style="max-width:400px;margin-top:40px">
+    <div class="form-group"><input name="email" type="email" placeholder="Почта" required></div>
+    <div class="form-group"><input name="password" type="password" placeholder="Пароль" required></div>
+    <button class="submit-btn">Войти</button>
+  </form>
+
+  <div id="panel" hidden>
+    <p class="lead" id="who"></p>
+    <button class="cta" data-act="logout">Выйти</button>
+    <div class="projects" id="list"></div>
+
+    <div id="team" hidden>
+      <h2 class="h2" style="margin-top:60px">Команда</h2>
+      <form class="vote-form" id="addAdmin" style="max-width:400px;margin-top:24px">
+        <div class="form-group"><input name="mail" type="email" placeholder="Почта нового админа" required></div>
+        <button class="submit-btn">Добавить</button>
+      </form>
+      <div class="projects" id="admins"></div>
+    </div>
+  </div>
+</main>
+<script src="admin.js"></script>
+</body>
+</html>
