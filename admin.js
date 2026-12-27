@@ -1,5 +1,5 @@
 (() => {
-  const URL_ = 'NEXT_PUBLIC_SUPABASE_URL=https://qucuhhrnlmdgpknyhqci.supabase.co';
+  const URL_ = 'https://qucuhhrnlmdgpknyhqci.supabase.co';
   const KEY = 'sb_publishable_VyjNh6QnsACtRRzZjY74xg_J3E7NGCkL';
   const $ = s => document.querySelector(s);
   const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
