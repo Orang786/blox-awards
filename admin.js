@@ -1,6 +1,6 @@
 (() => {
   const URL_ = 'https://qucuhhrnlmdgpknyhqci.supabase.co';
-  const KEY = 'sb_publishable_VyjNh6QnsACtRRzZjY74xg_J3E7NGCkL';
+  const KEY  = 'sb_publishable_VyjNh6QnsACtRRzZjY74xg_J3E7NGCk';
   const $ = s => document.querySelector(s);
   const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
   const noms = ['Best Build', 'Best Script', 'Most Original', 'Best Experience'];
