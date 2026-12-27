@@ -7,6 +7,34 @@
   <title>Админ-панель B.L.O.X.</title>
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="layout.css">
+  <style>
+    /* только для админ-панели */
+    .admin-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; margin-top: 24px; }
+    .admin-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 16px; margin-top: 32px; }
+    .admin-stat { padding: 22px; background: var(--glass); border: 1px solid var(--line); border-radius: 24px; -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+    .admin-stat b { display: block; font-size: clamp(28px, 4vw, 44px); font-weight: 800; line-height: 1.05; letter-spacing: -0.02em; }
+    .admin-stat small { display: block; margin-top: 6px; color: var(--muted); font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; }
+    .admin-toolbar { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; align-items: center; }
+    .admin-toolbar input, .admin-toolbar select {
+      padding: 12px 16px; color: #fff; font: inherit; background: #111;
+      border: 1px solid var(--line); border-radius: 999px; outline: none;
+    }
+    .admin-toolbar input { flex: 1 1 220px; min-width: 180px; }
+    .admin-toolbar input:focus, .admin-toolbar select:focus { border-color: var(--line-strong); }
+    .badge { display: inline-block; padding: 3px 10px; font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; border-radius: 999px; border: 1px solid var(--line); color: var(--soft); }
+    .badge--ok { color: #8fe39a; border-color: rgba(76,175,80,.45); background: rgba(76,175,80,.12); }
+    .badge--wait { color: #ffd27a; border-color: rgba(255,200,100,.4); background: rgba(255,200,100,.1); }
+    .project-meta { display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: center; color: var(--muted); font-size: 13px; }
+    .project-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; padding-top: 14px; }
+    .project-actions .cta { height: 40px; padding: 0 16px; font-size: 13px; }
+    .admin-section-title { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-top: 40px; }
+    .admin-section-title .h2 { max-width: none; font-size: clamp(28px, 3.5vw, 44px); }
+    .admin-section-title .lead { margin-top: 0; font-size: 15px; }
+    .admin-section-title + .projects { margin-top: 20px; }
+    .admin-empty { color: var(--muted); margin-top: 24px; }
+    .admin-leader { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-top: 24px; }
+    .admin-leader .project { padding: 22px; }
+  </style>
 </head>
 <body>
 <main class="section wrap">
@@ -20,12 +48,48 @@
   </form>
 
   <div id="panel" hidden>
-    <p class="lead" id="who"></p>
-    <button class="cta" data-act="logout">Выйти</button>
+    <div class="admin-bar">
+      <p class="lead" id="who" style="margin-top:0"></p>
+      <button class="cta" data-act="logout">Выйти</button>
+    </div>
+
+    <div class="admin-stats" id="stats"></div>
+
+    <div class="admin-section-title">
+      <h2 class="h2">Заявки</h2>
+      <p class="lead" id="countLabel"></p>
+    </div>
+
+    <div class="admin-toolbar">
+      <input type="search" id="search" placeholder="Поиск по названию или автору…">
+      <select id="statusFilter">
+        <option value="all">Все статусы</option>
+        <option value="pending">На проверке</option>
+        <option value="approved">Опубликованные</option>
+      </select>
+      <select id="nomFilter">
+        <option value="-1">Все номинации</option>
+      </select>
+      <select id="sortBy">
+        <option value="pending">Сначала на проверке</option>
+        <option value="new">Сначала новые</option>
+        <option value="old">Сначала старые</option>
+        <option value="votes">По голосам</option>
+        <option value="title">По названию</option>
+      </select>
+    </div>
+
     <div class="projects" id="list"></div>
 
+    <div class="admin-section-title">
+      <h2 class="h2">Лидеры <em>по голосам</em></h2>
+    </div>
+    <div class="admin-leader" id="leaderboard"></div>
+
     <div id="team" hidden>
-      <h2 class="h2" style="margin-top:60px">Команда</h2>
+      <div class="admin-section-title">
+        <h2 class="h2">Команда</h2>
+      </div>
       <form class="vote-form" id="addAdmin" style="max-width:400px;margin-top:24px">
         <div class="form-group"><input name="mail" type="email" placeholder="Почта нового админа" required></div>
         <button class="submit-btn">Добавить</button>
