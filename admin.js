@@ -1,6 +1,6 @@
 (() => {
   const URL_ = 'ваш Project URL';
-  const KEY = 'ваш publishable ключ';
+  const KEY = 'sb_publishable_VyjNh6QnsACtRRzZjY74xg_J3E7NGCkL';
   const $ = s => document.querySelector(s);
   const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
   const noms = ['Best Build', 'Best Script', 'Most Original', 'Best Experience'];
