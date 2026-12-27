@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>B.L.O.X. Awards</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="layout.css">
+</head>
+<body>
+
+<header class="hero" id="top">
+  <canvas id="scene" aria-hidden="true"></canvas>
+  <div class="ui wrap">
+    <nav class="nav">
+      <a class="logo" href="#top"><span class="logo-mark"></span><b>B.L.O.X. Awards</b></a>
+      <ul class="nav-links">
+        <li><a href="#about">О премии</a></li>
+        <li><a href="#nominations">Номинации</a></li>
+        <li><a href="#path">Этапы</a></li>
+      </ul>
+    </nav>
+    <div class="hero-mid">
+      <h1 class="hero-title"><span>B.L.O.X.</span><strong>Awards</strong></h1>
+      <div class="dots" id="dots"></div>
+    </div>
+    <div class="hero-bottom">
+      <div>
+        <p class="nom-k">Номинация <b id="heroNum"></b> <span id="heroTotal"></span></p>
+        <h2 class="nom-t" id="heroTitle"></h2>
+        <div class="nom-b">
+          <button class="cta cta--fill" id="heroVote" type="button"><span>Голосовать</span></button>
+          <button class="cta" type="button" data-info="apply">Подать проект</button>
+        </div>
+      </div>
+      <div class="hero-r">
+        <div class="arrows">
+          <button class="arrow arrow--prev" id="prev" type="button" aria-label="Назад">→</button>
+          <button class="arrow" id="next" type="button" aria-label="Вперёд">→</button>
+        </div>
+        <span class="count" id="heroCount"></span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="section wrap" id="about">
+    <p class="eyebrow rv">О премии</p>
+    <h2 class="h2 rv">Build it. Script it. <em>Own it.</em></h2>
+    <p class="lead rv">Премия для разработчиков Roblox Studio, где ценят мастерство, а не онлайн.</p>
+  </section>
+
+  <section class="section wrap" id="nominations">
+    <p class="eyebrow rv">Номинации</p>
+    <h2 class="h2 rv">Выбери <em>лучших</em></h2>
+    <div class="grid" id="nomGrid"></div>
+  </section>
+
+  <section class="section wrap" id="path">
+    <p class="eyebrow rv">Этапы</p>
+    <h2 class="h2 rv">Путь к <em>Golden BLOX</em></h2>
+    <div class="path" data-reveal="go">
+      <ol class="steps">
+        <li class="st"><span class="st-num">01</span><div class="st-info"><h3>Заявки</h3><p>Авторы присылают проекты.</p></div></li>
+        <li class="st"><span class="st-num">02</span><div class="st-info"><h3>Отбор</h3><p>Жюри выбирает номинантов.</p></div></li>
+        <li class="st"><span class="st-num">03</span><div class="st-info"><h3>Голосование</h3><p>Сообщество оценивает работы.</p></div></li>
+        <li class="st"><span class="st-num">04</span><div class="st-info"><h3>Церемония</h3><p>Награждение в B.L.O.X. Hall.</p></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section wrap">
+    <p class="eyebrow" id="timerLabel"></p>
+    <div class="h2 timer" id="timer"></div>
+  </section>
+
+  <section class="section wrap" id="projects">
+    <p class="eyebrow">Участники</p>
+    <h2 class="h2">Проекты <em>сезона</em></h2>
+    <div class="filters" id="filters"></div>
+    <div class="projects" id="projectList"></div>
+  </section>
+
+  <section class="section wrap" id="results">
+    <p class="eyebrow">Результаты</p>
+    <h2 class="h2">Зал <em>славы</em></h2>
+    <div class="projects" id="resultList"></div>
+  </section>
+
+  <section class="section wrap faq">
+    <h2 class="h2">Частые <em>вопросы</em></h2>
+    <details><summary>Кто может участвовать?</summary><p>Любой разработчик со своим проектом в Roblox.</p></details>
+    <details><summary>Участие платное?</summary><p>Нет.</p></details>
+    <details><summary>Сколько раз можно голосовать?</summary><p>Один раз в каждой номинации.</p></details>
+  </section>
+
+  <section class="final">
+    <div class="wrap">
+      <h2 class="h2 rv">Твой проект может <em>победить</em></h2>
+      <div class="cta-wrap rv"><button class="cta-big" type="button" data-info="apply">Подать проект →</button></div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="social-links">
+        <button class="social-link" type="button" data-info="rules">Правила</button>
+        <button class="social-link" type="button" data-info="privacy">Конфиденциальность</button>
+      </div>
+      <a class="up" href="#top">Наверх ↑</a>
+    </div>
+    <div class="footer-bottom"><p>Фанатская премия. Не связана с Roblox Corporation.</p></div>
+  </div>
+  <div class="mark" aria-hidden="true">BLOX</div>
+</footer>
+
+<div class="modal-overlay" id="modal" hidden>
+  <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-bg-grid"></div>
+    <button class="modal-close" id="modalClose" type="button" aria-label="Закрыть">✕</button>
+    <div class="modal-inner" id="modalBody"></div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
